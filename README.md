@@ -1,88 +1,92 @@
-# Kifa’a - Digital Twin Career Platform
+# Kifa’a — AI-Powered Career Digital Twin Platform
 
-Kifa’a is a Laravel-based Digital Twin career platform that helps users analyze their CV, extract skills, identify missing market skills, recommend courses, and track career readiness.
+## Overview
 
----
+Kifa’a is an AI-powered career development platform designed to bridge the gap between individuals' existing skills and evolving job market requirements through Digital Twin technology.
 
-## Features
+The platform analyzes CVs, extracts professional skills, identifies skill gaps, recommends personalized learning opportunities, and tracks career readiness through an interactive dashboard.
 
-- User authentication
-- CV upload and analysis
-- PDF and DOCX CV support
-- AI-based job title and skill extraction
-- AI-based market skill generation
-- Weekly job market skills sync
-- Newly in-demand skill badge in the Digital Twin dashboard
-- Missing skill detection
-- Digital Twin readiness score
-- Dashboard with skill statistics and charts
-- Course recommendations for missing skills
-- Skill impact simulation
-- Course completion tracking
-- Career profile editing
-- CV re-analysis
-- Light and dark appearance mode
+Developed as a Computer Science graduation project at **Umm Al-Qura University, 2026**.
 
----
+## Key Features
+
+- User authentication and account management.
+- AI-powered CV analysis.
+- PDF and DOCX CV file support.
+- Automated job title and skill extraction.
+- AI-based job market skill generation.
+- Automated weekly job market skills synchronization.
+- Detection of newly in-demand skills.
+- Personalized skill gap analysis.
+- Digital Twin career readiness score.
+- Interactive dashboard with skill statistics and charts.
+- Personalized course recommendations for missing skills.
+- Skill impact simulation.
+- Course completion tracking.
+- Career profile management and editing.
+- CV re-analysis.
+- Light and dark appearance modes.
 
 ## Technologies Used
 
-- Laravel
-- PHP
-- MySQL
-- Blade
-- Livewire / Volt
-- Flux UI
-- Tailwind CSS
-- Vite
-- JavaScript
-- OpenAI API
+| Category | Technologies |
+|---|---|
+| Backend | Laravel, PHP |
+| Frontend | Blade, Livewire, Volt, Flux UI |
+| Styling | Tailwind CSS |
+| Database | MySQL |
+| Build Tools | Vite, npm |
+| Programming Languages | PHP, JavaScript |
+| Artificial Intelligence | OpenAI API |
+| Version Control | Git, GitHub |
 
----
+## System Architecture
+
+Kifa’a follows Laravel's Model-View-Controller (MVC) architecture with a dedicated service layer for business logic and AI integration.
+
+- **Controllers:** Handle application requests and user interactions.
+- **Models:** Manage database entities and relationships.
+- **Services:** Handle business logic, AI-powered CV analysis, market skill generation, and course recommendations.
+- **Commands:** Manage scheduled job market synchronization.
+- **Views:** Provide interactive user interfaces.
+- **Database:** Stores user profiles, skills, career interests, and learning progress.
 
 ## Requirements
 
 Before running the project, make sure the following tools are installed:
 
-- PHP 8.2 or higher
-- Composer
-- Node.js
-- npm
-- MySQL
-- Git
-
-
+- PHP 8.2 or higher, subject to Composer dependency requirements.
+- Composer.
+- Node.js.
+- npm.
+- MySQL.
+- Git.
+- Valid OpenAI API credentials for AI-powered features.
 
 ## Installation
 
-### 1. Open the project folder
+### 1. Clone the Repository
 
-If the project is downloaded as a ZIP file, extract it first.
-
-Then open the extracted project folder in the terminal.
-
-The terminal should be inside the main project folder, where these files exist:
-
-```text
-artisan
-composer.json
-package.json
-.env.example
+```bash
+git clone https://github.com/leno-7/kifaa.git
+cd kifaa
 ```
 
-### 2. Install PHP dependencies
+Alternatively, download the repository as a ZIP file, extract it, and open the project folder in your terminal.
+
+### 2. Install PHP Dependencies
 
 ```bash
 composer install
 ```
 
-### 3. Install frontend dependencies
+### 3. Install Frontend Dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Create the environment file
+### 4. Create the Environment File
 
 For macOS or Linux:
 
@@ -96,25 +100,25 @@ For Windows:
 copy .env.example .env
 ```
 
-### 5. Generate the application key
+### 5. Generate the Application Key
 
 ```bash
 php artisan key:generate
 ```
 
-### 6. Configure the database
+### 6. Configure the Database
 
-Create a MySQL database.
-
-Example database name:
+Create a MySQL database:
 
 ```sql
 CREATE DATABASE Kifaa;
 ```
 
-Then open the `.env` file and update the database settings:
+Open the `.env` file and configure the database settings:
 
 ```env
+APP_NAME=Kifaa
+
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
@@ -123,20 +127,23 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-Update `DB_USERNAME` and `DB_PASSWORD` based on your local MySQL setup.
+Update the database username, password, and port according to your local MySQL configuration.
 
-### 7. Configure OpenAI API keys
+### 7. Configure OpenAI API
 
-The project uses OpenAI for:
+Kifa’a integrates OpenAI to support:
 
-- CV analysis
-- Weekly job market skills sync
-- Course recommendation search
+- AI-powered CV analysis.
+- Job title and skill extraction.
+- Job market skill generation.
+- Weekly job market skills synchronization.
+- Personalized course recommendations.
 
-Add the following values to the `.env` file:
+Add the following configuration to your `.env` file:
 
 ```env
 OPENAI_CV_KEY=your_openai_key_here
+OPENAI_MARKET_KEY=your_openai_key_here
 OPENAI_JOB_MARKET_KEY=your_openai_key_here
 OPENAI_COURSE_RECOMMENDATION_KEY=your_openai_key_here
 
@@ -144,33 +151,35 @@ OPENAI_MODEL=gpt-4.1-mini
 OPENAI_URL=https://api.openai.com/v1/responses
 ```
 
-Do not share real OpenAI keys inside GitHub, `.env.example`, public ZIP files, or source code files.
+These environment variables correspond to the OpenAI configuration defined in `config/services.php`.
 
-### 8. Run database migrations
+Valid OpenAI API credentials are required for AI-powered features.
+
+**Security Note:** Never expose real API keys in GitHub repositories, public ZIP files, documentation, or source code.
+
+### 8. Run Database Migrations
 
 ```bash
 php artisan migrate
 ```
 
-If the project includes seeders, run:
+If database seeders are required:
 
 ```bash
 php artisan migrate --seed
 ```
 
-### 9. Create the storage link
+### 9. Create the Storage Link
 
 ```bash
 php artisan storage:link
 ```
 
----
+## Running the Application
 
-## Running the Project
+Open two terminal windows inside the project directory.
 
-Open two terminal windows inside the project folder.
-
-### Terminal 1: Start the frontend server
+### Terminal 1 — Frontend Development Server
 
 ```bash
 npm run dev
@@ -178,196 +187,105 @@ npm run dev
 
 Keep this terminal running.
 
-### Terminal 2: Start the Laravel server
+### Terminal 2 — Laravel Application Server
 
 ```bash
 php artisan serve
 ```
 
-Then open the project in the browser:
+Open the application in your browser:
 
-```text
 http://127.0.0.1:8000
-```
 
----
+## Supported CV File Formats
 
-## Build for Production
-
-To build frontend assets for production:
-
-```bash
-npm run build
-```
-
----
-
-## Supported CV File Types
-
-The system supports:
+The platform supports the following CV file formats:
 
 - PDF
 - DOCX
 
+## Main User Workflow
 
-
-## Main User Flow
-
-1. Register or log in.
+1. Register or log in to the platform.
 2. Upload a CV file.
-3. Review the extracted job title and skills.
+3. Review the AI-extracted job title and professional skills.
 4. Confirm the career profile.
-5. View the Digital Twin dashboard.
-6. Check current skills and missing skills.
-7. Open recommended courses for missing skills.
-8. Simulate the impact of learning a missing skill.
-9. Mark a skill as completed.
-10. Re-analyze the CV when needed.
-11. Edit the career profile manually if needed.
-12. Weekly job market sync updates newly in-demand missing skills.
+5. Access the Digital Twin dashboard.
+6. Review existing skills and identified skill gaps.
+7. Explore personalized course recommendations.
+8. Simulate the impact of acquiring missing skills.
+9. Track course completion and career readiness.
+10. Update the career profile manually when needed.
+11. Re-analyze the CV to reflect new skills and experience.
+12. Receive newly in-demand skill updates through weekly job market synchronization.
 
----
+## Digital Twin Dashboard
 
-## Weekly Job Market Skills Sync
+The Digital Twin dashboard provides an interactive representation of the user's current career readiness.
 
-The system includes a weekly job market sync feature.
+It includes:
 
-Every week, Kifa’a checks the user's selected career interest, searches for newly in-demand skills in the job market, and compares them with the user's current skills and existing missing skills.
+- Career readiness score.
+- Existing professional skills.
+- Missing job market skills.
+- Skill statistics and visual charts.
+- Personalized learning recommendations.
+- Skill impact simulation.
+- Learning progress tracking.
+- Newly in-demand skills.
 
-If a skill is new and the user does not already have it, the system adds it to the missing skills list and marks it as:
+The dashboard helps users understand their current professional profile and identify opportunities for career development.
 
-```text
-Newly in demand
-```
+## Weekly Job Market Skills Synchronization
 
-The sync command is:
+Kifa’a includes an automated weekly synchronization feature designed to monitor evolving job market requirements.
+
+The system analyzes the user's selected career interest, identifies newly in-demand skills, and compares them with the user's existing skills and previously identified skill gaps.
+
+If a newly identified skill is missing from the user's profile, it is added to the missing skills list and displayed with a **Newly in Demand** badge.
+
+### Manual Synchronization
+
+Run the following command to trigger job market synchronization manually:
 
 ```bash
 php artisan skills:sync-job-market
 ```
 
-The command is scheduled in `routes/console.php`:
+### Scheduled Synchronization
+
+The synchronization command is scheduled in `routes/console.php`:
 
 ```php
-Schedule::command('skills:sync-job-market')->weeklyOn(1, '09:00');
+Schedule::command('skills:sync-job-market')
+    ->weeklyOn(1, '09:00');
 ```
 
-This runs the sync every Monday at 9:00 AM.
+The command is scheduled to run every Monday at 9:00 AM according to the application's configured timezone.
 
----
-
-## Important Project Notes
-
-The real `.env` file is not included because it contains private configuration and API keys.
-
-Use `.env.example` as a template for creating a local `.env` file.
-
-The following folders are not included when sharing the project through GitHub:
-
-```text
-vendor/
-node_modules/
-```
-
-They can be installed again using:
-
-```bash
-composer install
-npm install
-```
-
----
-
-## Useful Commands
-
-Clear Laravel cache:
-
-```bash
-php artisan optimize:clear
-```
-
-Run migrations from scratch:
-
-```bash
-php artisan migrate:fresh
-```
-
-Run migrations from scratch with seeders:
-
-```bash
-php artisan migrate:fresh --seed
-```
-
-Start Laravel server:
-
-```bash
-php artisan serve
-```
-
-Start Vite development server:
-
-```bash
-npm run dev
-```
-
-Build frontend assets:
-
-```bash
-npm run build
-```
-
-Create storage link:
-
-```bash
-php artisan storage:link
-```
-
-Run weekly job market sync manually:
-
-```bash
-php artisan skills:sync-job-market
-```
-
-Run Laravel scheduler locally:
+To run the Laravel scheduler locally:
 
 ```bash
 php artisan schedule:work
 ```
 
----
+The Laravel scheduler must be active for automatic synchronization to execute.
 
-### 6. Changes are not showing
+## Course Recommendations
 
-Clear Laravel cache:
+The platform provides personalized course recommendations based on the user's identified skill gaps.
 
-```bash
-php artisan optimize:clear
-```
+This feature helps users discover relevant learning opportunities and develop skills aligned with their career interests.
 
-Then refresh the browser.
+Users can track course completion and update their career readiness as they acquire new skills.
 
----
+## Skill Impact Simulation
 
-### 7. AI features are not working
+The skill impact simulation feature allows users to explore how acquiring missing skills could improve their Digital Twin career readiness score.
 
-Make sure the OpenAI keys are added correctly in the `.env` file:
-
-```env
-OPENAI_CV_KEY=your_openai_key_here
-OPENAI_JOB_MARKET_KEY=your_openai_key_here
-OPENAI_COURSE_RECOMMENDATION_KEY=your_openai_key_here
-
-OPENAI_MODEL=gpt-4.1-mini
-OPENAI_URL=https://api.openai.com/v1/responses
-```
-
-Without valid OpenAI keys, the application can run, but AI-based features such as CV analysis, weekly job market sync, and course recommendations will not work.
-
----
+This supports informed learning decisions and helps users prioritize their professional development.
 
 ## Project Structure
-
-Important folders:
 
 ```text
 app/
@@ -375,6 +293,9 @@ app/
     Models/
     Services/
     Console/Commands/
+
+config/
+    services.php
 
 resources/
     views/
@@ -392,16 +313,154 @@ public/
     images/
 ```
 
-Main project logic is organized into:
+## Production Build
 
-- Controllers for handling requests
-- Services for business logic and AI calls
-- Models for database relationships
-- Commands for scheduled tasks
-- Blade files for user interface pages
+To compile frontend assets for production:
 
----
+```bash
+npm run build
+```
+
+## Useful Commands
+
+| Command | Description |
+|---|---|
+| `composer install` | Install PHP dependencies |
+| `npm install` | Install frontend dependencies |
+| `php artisan key:generate` | Generate the application key |
+| `php artisan migrate` | Run database migrations |
+| `php artisan migrate --seed` | Run migrations and seed the database |
+| `php artisan serve` | Start the Laravel development server |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Build production frontend assets |
+| `php artisan storage:link` | Create the storage link |
+| `php artisan optimize:clear` | Clear Laravel caches |
+| `php artisan skills:sync-job-market` | Run job market skills synchronization |
+| `php artisan schedule:work` | Run the Laravel scheduler locally |
+
+## Troubleshooting
+
+### Application Key Is Missing
+
+Run:
+
+```bash
+php artisan key:generate
+```
+
+### Database Connection Issues
+
+Ensure that:
+
+- MySQL is running.
+- The required database has been created.
+- The database credentials in `.env` are correct.
+- Database migrations have been executed.
+
+### Frontend Assets Are Not Loading
+
+Install frontend dependencies:
+
+```bash
+npm install
+```
+
+Start the frontend development server:
+
+```bash
+npm run dev
+```
+
+### Changes Are Not Appearing
+
+Clear Laravel caches:
+
+```bash
+php artisan optimize:clear
+```
+
+Then refresh the browser.
+
+### AI Features Are Not Working
+
+Verify that the OpenAI API credentials are configured correctly in `.env`:
+
+```env
+OPENAI_CV_KEY=your_openai_key_here
+OPENAI_MARKET_KEY=your_openai_key_here
+OPENAI_JOB_MARKET_KEY=your_openai_key_here
+OPENAI_COURSE_RECOMMENDATION_KEY=your_openai_key_here
+
+OPENAI_MODEL=gpt-4.1-mini
+OPENAI_URL=https://api.openai.com/v1/responses
+```
+
+Without valid API credentials, AI-powered features such as CV analysis, job market skill generation, weekly synchronization, and course recommendations will not function correctly.
+
+After updating the environment configuration, clear the application cache:
+
+```bash
+php artisan optimize:clear
+```
+
+### Scheduled Tasks Are Not Running
+
+Ensure that the Laravel scheduler is active:
+
+```bash
+php artisan schedule:work
+```
+
+### Resetting the Database
+
+To recreate database tables:
+
+```bash
+php artisan migrate:fresh
+```
+
+To recreate database tables and run seeders:
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+**Warning:** These commands delete existing database tables and their data. Use them only in development environments when a complete database reset is intended.
+
+## Security and Configuration
+
+The real `.env` file is excluded from the repository because it contains private configuration and sensitive credentials.
+
+Use `.env.example` as a template for creating a local environment configuration.
+
+The following files and directories should not be committed:
+
+- `.env`
+- `vendor/`
+- `node_modules/`
+
+Dependencies can be installed using:
+
+```bash
+composer install
+npm install
+```
+
+Always keep API keys, database credentials, and personal user information secure.
+
+## Academic Information
+
+| Item | Details |
+|---|---|
+| Project Name | Kifa’a |
+| University | Umm Al-Qura University |
+| Department | Computer Science and Artificial Intelligence |
+| Project Type | Graduation Project |
+| Field | Computer Science |
+| Year | 2026 |
 
 ## License
 
-This project was developed as a graduation project.
+This project was developed as an academic graduation project at Umm Al-Qura University.
+
+Refer to the repository's license file for applicable licensing terms.
